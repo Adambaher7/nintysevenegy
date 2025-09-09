@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DONT TELL | Brand 97</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .product-detail {
+      background: #111;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .product-detail img {
+      max-width: 300px;
+      border-radius: 8px;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .price {
+      color: #ffcc00;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 0.5rem;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffaa00;
+    }
+  </style>
+</head>
+<body>
+  <div class="product-detail">
+    <img src="https://instagram.fcai20-5.fna.fbcdn.net/v/t1.15752-9/511051488_687826637409654_7852480820446323364_n.jpg?stp=dst-jpg_p180x540_tt6&_nc_cat=101&ccb=1-7&_nc_sid=0024fc&_nc_ohc=ZAxq8JFMhDkQ7kNvwGG1W-O&_nc_oc=AdmHEg34IsN_rwP7lewP5TN_K3ST3WCnHp_Vg0t1dve0zDyIlAdBPFHyUNRKGyQGzxA&_nc_zt=23&_nc_ht=instagram.fcai20-5.fna&oh=03_Q7cD3QGvOTRhL8wnpKBABo3c1Ks1o_V2l_ad_LZzHmjiXYLmsQ&oe=68E7270D" alt="Old Money Pants">
+    <div class="product-info">
+      <h2>DONT TELL - 97</h2>
+      <p class="price">LE 599.00</p>
+
+      <label for="size">Choose Size:</label>
+      <select id="size">
+        <option value="S">Small</option>
+        <option value="M">Medium</option>
+        <option value="L">Large</option>
+        <option value="XL">XL</option>
+      </select>
+
+      <label for="color">Choose Color:</label>
+      <select id="color">
+        <option value="Black">Black</option>
+        <option value="White">White</option>
+      </select>
+
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    function addToCart() {
+      const product = {
+        name: "DONT TELL - 97",
+        price: 599,
+        size: document.getElementById("size").value,
+        color: document.getElementById("color").value,
+        image: "https://instagram.fcai20-5.fna.fbcdn.net/v/t1.15752-9/511051488_687826637409654_7852480820446323364_n.jpg?stp=dst-jpg_p180x540_tt6&_nc_cat=101&ccb=1-7&_nc_sid=0024fc&_nc_ohc=ZAxq8JFMhDkQ7kNvwGG1W-O&_nc_oc=AdmHEg34IsN_rwP7lewP5TN_K3ST3WCnHp_Vg0t1dve0zDyIlAdBPFHyUNRKGyQGzxA&_nc_zt=23&_nc_ht=instagram.fcai20-5.fna&oh=03_Q7cD3QGvOTRhL8wnpKBABo3c1Ks1o_V2l_ad_LZzHmjiXYLmsQ&oe=68E7270D" };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert("✅ Added to cart!");
+      window.location.href = "cart.html"; // redirect to cart
+    }
+  </script>
+</body>
+</html>

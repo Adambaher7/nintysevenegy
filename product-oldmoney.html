@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BASIC TSHIRT - 97 | Brand 97</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .product-detail {
+      background: #111;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    /* Product Image */
+    .product-detail img {
+      width: 100%;
+      max-width: 350px; /* limit width */
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    /* Info Section */
+    .product-info {
+      flex: 1;
+    }
+
+    .product-info h2 {
+      margin: 0 0 0.5rem;
+    }
+
+    .price {
+      color: #ffcc00;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 0.5rem;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffaa00;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .product-detail {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+
+      .product-detail img {
+        max-width: 100%;
+      }
+
+      .product-info {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="product-detail">
+    <!-- Product Image -->
+    <img src="https://i.pinimg.com/1200x/a7/81/9c/a7819c2fc7bdb70d828c3e4f121af671.jpg" alt="Basic 97 T-shirt">
+
+    <!-- Product Info -->
+    <div class="product-info">
+      <h2>BASIC TSHIRT - 97</h2>
+      <p class="price">LE 450.00</p>
+
+      <label for="size">Choose Size:</label>
+      <select id="size">
+        <option value="S">Small</option>
+        <option value="M">Medium</option>
+        <option value="L">Large</option>
+        <option value="XL">XL</option>
+      </select>
+
+      <label for="color">Choose Color:</label>
+      <select id="color">
+        <option value="Black">Black</option>
+        <option value="White">White</option>
+      </select>
+
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    function addToCart() {
+      const product = {
+        name: "BASIC TSHIRT - 97",
+        price: 450,
+        size: document.getElementById("size").value,
+        color: document.getElementById("color").value,
+        image: "https://i.pinimg.com/1200x/a7/81/9c/a7819c2fc7bdb70d828c3e4f121af671.jpg"
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert("✅ Added to cart!");
+      window.location.href = "cart.html"; // redirect to cart page
+    }
+  </script>
+</body>
+</html>

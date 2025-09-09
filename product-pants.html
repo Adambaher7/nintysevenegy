@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Money Pants | Brand 97</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .product-detail {
+      background: #111;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .product-detail img {
+      max-width: 300px;
+      border-radius: 8px;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .price {
+      color: #ffcc00;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 0.5rem;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffaa00;
+    }
+  </style>
+</head>
+<body>
+  <div class="product-detail">
+    <img src="https://i.pinimg.com/736x/3c/89/28/3c892831c46e169b3468fc36b4bf5e68.jpg" alt="Old Money Pants">
+    <div class="product-info">
+      <h2>Old Money Pants</h2>
+      <p class="price">LE 800.00</p>
+
+      <label for="size">Choose Size:</label>
+      <select id="size">
+        <option value="S">Small</option>
+        <option value="M">Medium</option>
+        <option value="L">Large</option>
+        <option value="XL">XL</option>
+      </select>
+
+      <label for="color">Choose Color:</label>
+      <select id="color">
+        <option value="Off White">Off white</option>
+      </select>
+
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    function addToCart() {
+      const product = {
+        name: "Old Money Pants",
+        price: 800,
+        size: document.getElementById("size").value,
+        color: document.getElementById("color").value,
+        image: "https://i.pinimg.com/736x/3c/89/28/3c892831c46e169b3468fc36b4bf5e68.jpg"
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert("✅ Added to cart!");
+      window.location.href = "cart.html"; // redirect to cart
+    }
+  </script>
+</body>
+</html>
